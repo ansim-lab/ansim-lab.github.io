@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -276,6 +275,19 @@
       nav { justify-content: center; gap: 14px; }
       .container { padding: 0 20px; }
     }
+  
+    .privacy-panel { max-width: 720px; margin: 20px auto; padding: 20px; background: white; color: var(--navy); border: 1px solid #E2DAEE; border-radius: 16px; text-align: left; }
+    #analytics-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; margin: 0; max-width: none; border-radius: 0; border: 0; border-top: 1px solid #E2DAEE; background: #FFF9F5; padding: 7px 16px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; box-sizing: border-box; }
+    #analytics-banner p { font-size: 13px; margin: 0; color: var(--muted); }
+    #analytics-banner a { color: var(--navy); text-decoration: underline; }
+    #analytics-banner .buttons { display: flex; gap: 8px; }
+    #analytics-banner button { font-size: 13px; padding: 5px 12px; background: transparent; }
+    #privacy-policy:not([open]) { display: none; }
+    @media (max-width: 480px) { #analytics-banner { gap: 6px; padding: 8px 12px; text-align: center; } }
+    .privacy-panel p { font-size: 14px; margin: 8px 0; }
+    .privacy-panel button { font: inherit; font-size: 14px; color: var(--navy); background: white; border: 1px solid var(--violet); border-radius: 24px; padding: 9px 18px; cursor: pointer; }
+    footer button, footer a { color: white; background: none; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+    [hidden] { display: none !important; }
   </style>
 </head>
 
@@ -468,7 +480,65 @@
 
   <footer>
     © 2026 Anna S. · Data Analytics Portfolio
+    <div><a href="#privacy-policy">Privacy Policy</a> · <button type="button" id="cookie-settings">Cookie Preferences</button></div>
+    <details class="privacy-panel" id="privacy-policy">
+      <summary>Privacy policy</summary>
+      <p>This portfolio uses optional Google Analytics to understand visits, traffic sources, device information, approximate location and interactions such as outbound clicks. Google processes analytics identifiers and usage data; processing may occur outside your country. Analytics is not used here for personalized advertising.</p>
+      <p>Analytics loads only if you accept. Your choice is stored in your browser for up to six months. GA4 user and event data retention is configured for 14 months; aggregated reports may remain longer. You can change your choice using Cookie Preferences. Withdrawal stops future tracking but does not automatically erase previously collected data.</p>
+      <p>For information about Google processing, see <a style="color:#2D4169" href="https://policies.google.com/technologies/partner-sites">Google's partner sites privacy information</a>. For privacy questions or requests, contact the site owner via the <a style="color:#2D4169" href="https://github.com/ansim-lab">Ansim GitHub profile</a>.</p>
+    </details>
   </footer>
+
+
+  <aside id="analytics-banner" class="privacy-panel" aria-label="Analytics cookie preferences" hidden>
+    <p>Optional analytics cookies help measure website traffic. <a href="#privacy-policy" id="privacy-link">Privacy policy</a>.</p>
+    <div class="buttons"><button type="button" id="analytics-decline">Decline</button><button type="button" id="analytics-accept">Accept</button></div>
+  </aside>
+  <script>
+  (() => {
+    const id = 'G-FMVR113N9P', key = 'ansim_analytics_choice';
+    const banner = document.getElementById('analytics-banner');
+    let loaded = false;
+    window['ga-disable-' + id] = true;
+    function readChoice() {
+      try { const v = JSON.parse(localStorage.getItem(key)); return v && v.expires > Date.now() ? v.choice : null; } catch { return null; }
+    }
+    function saveChoice(choice) {
+      try { localStorage.setItem(key, JSON.stringify({choice, expires: Date.now() + 180 * 86400000})); } catch {}
+    }
+    function startAnalytics() {
+      if (loaded) return;
+      loaded = true;
+      window['ga-disable-' + id] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){window.dataLayer.push(arguments);};
+      gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+      gtag('js', new Date());
+      gtag('config', id, {allow_google_signals:false, allow_ad_personalization_signals:false, cookie_expires:15552000, cookie_update:false});
+      const tag = document.createElement('script'); tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.appendChild(tag);
+    }
+    function decline() {
+      window['ga-disable-' + id] = true;
+      if (loaded && window.gtag) gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      for (const item of document.cookie.split(';')) {
+        const name = item.split('=')[0].trim();
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          document.cookie = name + '=; Max-Age=0; path=/';
+          document.cookie = name + '=; Max-Age=0; path=/; domain=' + location.hostname;
+        }
+      }
+    }
+    document.getElementById('analytics-accept').onclick = () => { saveChoice('accepted'); banner.hidden = true; if (loaded && window['ga-disable-' + id]) location.reload(); else startAnalytics(); };
+    document.getElementById('analytics-decline').onclick = () => { saveChoice('declined'); decline(); banner.hidden = true; if (loaded) location.reload(); };
+    document.getElementById('cookie-settings').onclick = () => { banner.hidden = false; document.getElementById('analytics-decline').focus(); };
+    document.getElementById('privacy-link').onclick = () => { document.getElementById('privacy-policy').open = true; };
+    document.querySelector('footer a[href="#privacy-policy"]').onclick = () => { document.getElementById('privacy-policy').open = true; };
+    const choice = readChoice();
+    if (choice === 'accepted') startAnalytics(); else if (choice === 'declined') decline(); else { decline(); banner.hidden = false; }
+  })();
+  </script>
 
 </body>
 </html>
