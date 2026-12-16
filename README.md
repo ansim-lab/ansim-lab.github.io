@@ -19,21 +19,61 @@ machine learning, and AI-assisted analytical solutions.
 
 ## Technologies
 
-Power BI · DAX · Python · SQL · Snowflake · Pandas · Streamlit
+Power BI · DAX · Python · SQL · DuckDB · Snowflake ·
+Pandas · NumPy · PyArrow · Parquet · Jupyter · Streamlit · Plotly
 
-## Featured Project
+## Featured Projects
 
-### Marketing & Advertising Analytics
+### 01 — Marketing & Advertising Analytics
+
+**Status:** Completed
 
 An interactive seven-page Power BI dashboard featuring an
 original synthetic advertising dataset, comprehensive KPI
 framework, quantified executive insights, and actionable
 business recommendations.
 
+![Marketing Analytics Dashboard](Marketing_Executive_Overview.png)
+
+**Technologies:** Power BI · DAX · Data Modeling · KPIs · Marketing Analytics
+
 [View Project Repository](https://github.com/ansim-lab/marketing-advertising-analytics)
 
 ---
 
-This portfolio is continuously evolving as new analytical
-projects are developed and published.
+### 02 — Programmatic Advertising Analytics & Optimization
 
+**Status:** Completed
+
+An end-to-end analytics project transforming 53.3 million
+bidding opportunities and 12.2 million consolidated
+impressions into actionable advertising intelligence.
+
+Features a reproducible analytical pipeline, dimensional
+data model, optimized reporting datamart, seven-page
+interactive Streamlit dashboard, and 144 historical
+optimization scenarios across bid pricing, ad exposure,
+and inventory selection.
+
+Identifies potential media cost reductions of up to 25.2%
+while retaining 97.03% of converted impressions in a
+selected historical optimization scenario.
+
+![Programmatic Advertising Dashboard](Programmatic_Executive_Overview.png)
+
+**Technologies:** Python · SQL · DuckDB · Data Engineering ·
+Data Modeling · Streamlit · Plotly
+
+[View Project Repository](https://github.com/ansim-lab/programmatic-advertising-analytics)
+
+---
+
+### 03 — Upcoming AI Analytics Project
+
+**Status:** In planning
+
+The next portfolio project is currently being designed
+to explore additional applications of advanced analytics,
+business intelligence, and AI-assisted solutions.
+
+---
